@@ -1,0 +1,24 @@
+[project]
+name = "chatbot-project"
+version = "0.1.0"
+description = "A small CLI chatbot demonstrating practical prompt-engineering techniques."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Puspendu Sarkar", email = "puspendusarkar@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "langchain-core>=0.3.0",
+    "langchain-anthropic>=0.3.0",
+    "langchain-groq>=0.2.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+chatbot = "chatbot.cli:main"
+
+[tool.poetry]
+packages = [{ include = "chatbot", from = "src" }]
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
