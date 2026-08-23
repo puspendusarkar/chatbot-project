@@ -26,6 +26,7 @@ load_dotenv()
 
 from langchain_core.messages import SystemMessage, HumanMessage
 
+from chatbot.config import DEFAULT_MAX_TURNS, DEFAULT_PERSONA, DEFAULT_TEMPERATURE
 from chatbot.llm_provider import get_llm, current_provider_label
 from chatbot.memory import ConversationMemory
 from chatbot.prompts import build_system_prompt, list_personas, PERSONAS
@@ -34,16 +35,16 @@ from chatbot.prompts import build_system_prompt, list_personas, PERSONAS
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="LLM chatbot with prompt-engineered personas.")
     parser.add_argument(
-        "--persona", default="assistant", choices=list(PERSONAS.keys()),
-        help="Persona/prompt style to use (default: assistant).",
+        "--persona", default=DEFAULT_PERSONA, choices=list(PERSONAS.keys()),
+        help=f"Persona/prompt style to use (default: {DEFAULT_PERSONA}).",
     )
     parser.add_argument(
-        "--temperature", type=float, default=0.7,
-        help="Sampling temperature, 0.0-1.0 (default: 0.7).",
+        "--temperature", type=float, default=DEFAULT_TEMPERATURE,
+        help=f"Sampling temperature, 0.0-1.0 (default: {DEFAULT_TEMPERATURE}).",
     )
     parser.add_argument(
-        "--max-turns", type=int, default=10,
-        help="Number of past user/assistant turns to keep in memory (default: 10).",
+        "--max-turns", type=int, default=DEFAULT_MAX_TURNS,
+        help=f"Number of past user/assistant turns to keep in memory (default: {DEFAULT_MAX_TURNS}).",
     )
     parser.add_argument(
         "--list-personas", action="store_true",
